@@ -4,7 +4,7 @@ import (
 	"flag"
 	"testing"
 
-	go_format "github.com/pefish/go-format"
+	go_format_any "github.com/pefish/go-format/any"
 	go_test_ "github.com/pefish/go-test"
 )
 
@@ -30,7 +30,7 @@ func TestConfigClass_GetMap(t *testing.T) {
 	err := ConfigManagerInstance.MergeConfigFile(`./test.yaml`)
 	go_test_.Equal(t, nil, err)
 	map_ := ConfigManagerInstance.MustMap(`/test3/test2`)
-	go_test_.Equal(t, 45, go_format.MustToInt(map_[`test3`]))
+	go_test_.Equal(t, 45, go_format_any.MustToInt(map_[`test3`]))
 
 	map1_ := ConfigManagerInstance.MustMap(`/test3/test225235`)
 	go_test_.Equal(t, map[string]interface{}(nil), map1_)

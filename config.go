@@ -11,6 +11,7 @@ import (
 	"github.com/joho/godotenv"
 	"github.com/mitchellh/mapstructure"
 	go_format "github.com/pefish/go-format"
+	go_format_any "github.com/pefish/go-format/any"
 	i_mysql "github.com/pefish/go-interface/i-mysql"
 	t_mysql "github.com/pefish/go-interface/t-mysql"
 	"github.com/pkg/errors"
@@ -220,7 +221,7 @@ func (c *ConfigManager) String(str string) (string, error) {
 		}
 		return "", err
 	}
-	result := go_format.ToString(target)
+	result := go_format_any.ToString(target)
 	return result, nil
 }
 
@@ -241,7 +242,7 @@ func (c *ConfigManager) Int(str string) (int, error) {
 		}
 		return 0, err
 	}
-	result, err := go_format.ToInt(target)
+	result, err := go_format_any.ToInt(target)
 	if err != nil {
 		return 0, err
 	}
@@ -265,7 +266,7 @@ func (c *ConfigManager) Int64(str string) (int64, error) {
 		}
 		return 0, err
 	}
-	result, err := go_format.ToInt64(target)
+	result, err := go_format_any.ToInt64(target)
 	if err != nil {
 		return 0, err
 	}
@@ -289,7 +290,7 @@ func (c *ConfigManager) Uint64(str string) (uint64, error) {
 		}
 		return 0, err
 	}
-	result, err := go_format.ToUint64(target)
+	result, err := go_format_any.ToUint64(target)
 	if err != nil {
 		return 0, err
 	}
@@ -313,7 +314,7 @@ func (c *ConfigManager) Bool(str string) (bool, error) {
 		}
 		return false, err
 	}
-	result, err := go_format.ToBool(target)
+	result, err := go_format_any.ToBool(target)
 	if err != nil {
 		return false, err
 	}
@@ -329,7 +330,7 @@ func (c *ConfigManager) Float64(str string) (float64, error) {
 		}
 		return 0, err
 	}
-	result, err := go_format.ToFloat64(target)
+	result, err := go_format_any.ToFloat64(target)
 	if err != nil {
 		return 0, err
 	}
@@ -376,7 +377,7 @@ func (c *ConfigManager) Map(str string) (map[string]interface{}, error) {
 		return nil, errors.New(`cast error`)
 	}
 	for k, v := range temp {
-		key := go_format.ToString(k)
+		key := go_format_any.ToString(k)
 		result[key] = v
 	}
 	return result, nil
@@ -443,7 +444,7 @@ func FetchConfigsFromDb(v any, mysqlInstance i_mysql.IMysql) error {
 			}
 		}
 	}
-	return go_format.MapToStruct(v, result)
+	return go_format_any.ToStruct(v, result)
 }
 
 // dynamically parses the config struct and sets up flags
@@ -481,7 +482,7 @@ func ParseStructToFlagSet(flagSet *flag.FlagSet, struct_ interface{}) error {
 		case reflect.Int:
 			defaultValue := 0
 			if defaultTag != "" {
-				i, err := go_format.ToInt(defaultTag)
+				i, err := go_format_any.ToInt(defaultTag)
 				if err != nil {
 					return errors.Wrapf(err, "Default tag <%s> to int error.", defaultTag)
 				}
@@ -491,7 +492,7 @@ func ParseStructToFlagSet(flagSet *flag.FlagSet, struct_ interface{}) error {
 		case reflect.Float64:
 			defaultValue := 0.0
 			if defaultTag != "" {
-				i, err := go_format.ToFloat64(defaultTag)
+				i, err := go_format_any.ToFloat64(defaultTag)
 				if err != nil {
 					return errors.Wrapf(err, "Default tag <%s> to int error.", defaultTag)
 				}
